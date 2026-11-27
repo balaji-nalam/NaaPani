@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NaaPani — Your Work. Your Record.</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17231d;
+        --muted: #596960;
+        --green: #176b48;
+        --green-dark: #105437;
+        --green-pale: #e8f3ec;
+        --canvas: #f3f6f1;
+        --line: #d7e1d8;
+        --amber: #9a641d;
+        font-family: "Segoe UI", "Noto Sans Telugu", Arial, sans-serif;
+        color: var(--ink);
+        background: #dfe7df;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 28px;
+        background: #dfe7df;
+      }
+
+      .slide {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 13.333in;
+        height: 7.5in;
+        margin: 0 auto 28px;
+        padding: 48px 58px 40px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 92% 8%, rgb(23 107 72 / 7%), transparent 31%),
+          var(--canvas);
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .topline,
+      .bottomline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .topline {
+        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .brand-mark {
+        display: block;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        object-fit: contain;
+      }
+
+      .brand-name { font-size: 15px; font-weight: 800; }
+      .slide-body { flex: 1; min-height: 0; }
+
+      .bottomline {
+        margin-top: 20px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .kicker {
+        margin: 0 0 10px;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 20px;
+        font-size: 56px;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+
+      h2 {
+        max-width: 900px;
+        margin-bottom: 22px;
+        font-size: 39px;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+      }
+
+      h3 { margin-bottom: 9px; font-size: 20px; line-height: 1.2; }
+      p, li { font-size: 18px; line-height: 1.42; }
+      .lead { max-width: 760px; color: var(--muted); font-size: 22px; }
+      .small { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      .card {
+        min-width: 0;
+        padding: 21px 22px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+      }
+
+      .card p:last-child,
+      .card ul:last-child { margin-bottom: 0; }
+
+      .card-accent {
+        border-top: 4px solid var(--green);
+        background: linear-gradient(160deg, #fff, #f8fbf8);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--green-pale);
+        color: var(--green-dark);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .number {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--green);
+        font-size: 29px;
+        font-weight: 850;
+        letter-spacing: -0.04em;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 21px;
+      }
+
+      li { margin-bottom: 9px; }
+
+      .callout {
+        padding: 16px 19px;
+        border-left: 4px solid var(--amber);
+        border-radius: 0 12px 12px 0;
+        background: #fff4e2;
+        color: #543b1e;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .workflow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .step {
+        position: relative;
+        min-height: 145px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+      }
+
+      .step .number { font-size: 15px; }
+      .step h3 { font-size: 17px; }
+
+      .arrow {
+        position: absolute;
+        top: 54px;
+        right: -15px;
+        z-index: 1;
+        color: var(--green);
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .step:last-child .arrow { display: none; }
+
+      .equation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin: 26px 0;
+        padding: 18px;
+        border-radius: 17px;
+        background: var(--green-dark);
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .equation span { color: #bee4ca; }
+
+      .architecture {
+        display: grid;
+        grid-template-columns: 1fr 52px 1.15fr 52px 1fr;
+        align-items: center;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .arch-box {
+        min-height: 172px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .arch-box strong { display: block; margin-bottom: 8px; font-size: 21px; }
+      .arch-arrow { color: var(--green); font-size: 30px; text-align: center; }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .metric {
+        padding: 15px 17px;
+        border-radius: 13px;
+        background: var(--green-pale);
+      }
+
+      .metric strong { display: block; margin-bottom: 4px; color: var(--green-dark); }
+      .risk-card { border-top: 4px solid #b66b24; }
+      .cover-layout { display: grid; grid-template-columns: 1.35fr 0.65fr; align-items: center; gap: 36px; height: 100%; }
+
+      .cover-art {
+        position: relative;
+        display: grid;
+        min-height: 350px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 30px;
+        background: linear-gradient(145deg, #dcefe1, #edf5ef 70%);
+      }
+
+      .orbit {
+        position: absolute;
+        width: 270px;
+        height: 270px;
+        border: 1px solid rgb(23 107 72 / 25%);
+        border-radius: 50%;
+      }
+
+      .orbit.two { width: 195px; height: 195px; border-style: dashed; }
+
+      .hero-mark {
+        display: grid;
+        width: 135px;
+        height: 135px;
+        place-items: center;
+        border-radius: 38px;
+        background: var(--green);
+        color: #fff;
+        font-size: 70px;
+        font-weight: 900;
+        box-shadow: 0 18px 50px rgb(16 84 55 / 22%);
+      }
+
+      .dot {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--amber);
+      }
+
+      .dot.a { top: 22%; left: 22%; }
+      .dot.b { right: 20%; bottom: 23%; width: 12px; height: 12px; background: var(--green); }
+      .cover-tag { margin-top: 28px; }
+      .slide-dark { background: linear-gradient(135deg, #123f2d, #176b48); color: #fff; }
+      .slide-dark .topline, .slide-dark .bottomline { color: #d7e9dd; }
+      .slide-dark .bottomline { border-color: rgb(255 255 255 / 25%); }
+      .slide-dark .kicker { color: #c4e8d0; }
+      .slide-dark .lead { color: #e2efe6; }
+      .slide-dark .pill { background: rgb(255 255 255 / 15%); color: #fff; }
+
+      @media screen and (max-width: 900px) {
+        body { padding: 0; }
+        .slide { width: 100%; height: auto; min-height: 100vh; margin: 0; padding: 28px; }
+        h1 { font-size: 42px; }
+        h2 { font-size: 32px; }
+        .cover-layout, .grid-2, .grid-3, .grid-4, .architecture { grid-template-columns: 1fr; }
+        .workflow { grid-template-columns: 1fr; }
+        .arrow, .arch-arrow { display: none; }
+        .equation { flex-wrap: wrap; font-size: 20px; }
+      }
+
+      @page { size: 13.333in 7.5in; margin: 0; }
+
+      @media print {
+        :root { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        body { padding: 0; background: white; }
+        .slide { width: 13.333in; height: 7.5in; margin: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="slide slide-dark">
+        <div class="topline">
+          <span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span>
+          <span>Build for Bharat 2026 · Concept deck</span>
+        </div>
+        <div class="slide-body cover-layout">
+          <div>
+            <p class="kicker">Your work. Your record.</p>
+            <h1>A clearer record of every workday.</h1>
+            <p class="lead">A voice-first work and wage record concept for daily-wage and migrant workers.</p>
+            <div class="cover-tag"><span class="pill">Worker reviews before saving</span></div>
+          </div>
+          <div class="cover-art" aria-hidden="true">
+            <span class="orbit"></span><span class="orbit two"></span>
+            <span class="dot a"></span><span class="dot b"></span>
+            <span class="hero-mark">N</span>
+          </div>
+        </div>
+        <div class="bottomline"><span>Local prototype · Not a multi-user service</span><span>01 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>02 · Problem and users</span></div>
+        <div class="slide-body">
+          <p class="kicker">The need to explore</p>
+          <h2>Work and wage details are easy to lose track of.</h2>
+          <p class="lead">NaaPani is designed around the possibility that a simple personal record could help workers review workdays and payments.</p>
+          <div class="grid-3" style="margin-top:28px">
+            <article class="card card-accent"><span class="number">01</span><h3>Remember the work</h3><p>Keep a dated note of employer, worksite, days, and wage terms.</p></article>
+            <article class="card card-accent"><span class="number">02</span><h3>Check what was paid</h3><p>Separate earned wages from payments received and outstanding balances.</p></article>
+            <article class="card card-accent"><span class="number">03</span><h3>Designed for real use</h3><p>Start with daily-wage and migrant workers; validate the need with workers directly.</p></article>
+          </div>
+          <p class="callout" style="margin-top:20px">Problem prevalence and market size have not been independently measured. No population or impact statistics are claimed.</p>
+        </div>
+        <div class="bottomline"><span>Research hypothesis, not a measured finding</span><span>02 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>03 · Product workflow</span></div>
+        <div class="slide-body">
+          <p class="kicker">One worker-controlled flow</p>
+          <h2>From a spoken note to a confirmed record.</h2>
+          <div class="workflow">
+            <article class="step"><span class="number">01</span><h3>Speak or type</h3><p class="small">Choose a language and provide consent before audio upload.</p><span class="arrow">›</span></article>
+            <article class="step"><span class="number">02</span><h3>Review transcript</h3><p class="small">Correct the transcript before requesting field suggestions.</p><span class="arrow">›</span></article>
+            <article class="step"><span class="number">03</span><h3>Check details</h3><p class="small">Review employer, date, days, wage, and payment values.</p><span class="arrow">›</span></article>
+            <article class="step"><span class="number">04</span><h3>Confirm save</h3><p class="small">Explicit confirmation is required before a record is written.</p><span class="arrow">›</span></article>
+            <article class="step"><span class="number">05</span><h3>See the balance</h3><p class="small">History and summaries use stored records and exact arithmetic.</p></article>
+          </div>
+          <p class="lead" style="margin-top:30px">Unknown facts remain blank. The worker stays in control of corrections and confirmation.</p>
+        </div>
+        <div class="bottomline"><span>Data flow is not an automated legal or wage claim</span><span>03 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>04 · Voice and languages</span></div>
+        <div class="slide-body">
+          <p class="kicker">Voice-first, with an editable fallback</p>
+          <h2>Speak naturally. Review what the system heard.</h2>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Prototype language choices</h3>
+              <p>Telugu · Hindi · English (India) · Tamil · Kannada</p>
+              <p class="small">The user reports successful transcription tests in all five. No repeat provider calls were made for this release-preparation task.</p>
+            </article>
+            <article class="card">
+              <h3>Provider-assisted, not provider-owned</h3>
+              <ul>
+                <li>Sarvam Saaras V4 transcribes an explicitly submitted recording.</li>
+                <li>Structured extraction is a separate request after transcript review.</li>
+                <li>Worker can correct notes and extracted values.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="grid-3" style="margin-top:18px">
+            <div class="metric"><strong>Consent</strong><span>Audio/text disclosure before provider submission</span></div>
+            <div class="metric"><strong>Review</strong><span>Editable transcript and detail form</span></div>
+            <div class="metric"><strong>Control</strong><span>Nothing is saved until confirmation</span></div>
+          </div>
+        </div>
+        <div class="bottomline"><span>Provider retention is not controlled by this app</span><span>04 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>05 · Architecture</span></div>
+        <div class="slide-body">
+          <p class="kicker">Small, explicit data path</p>
+          <h2>Provider secrets and financial calculations stay on the backend.</h2>
+          <div class="architecture">
+            <div class="arch-box"><strong>Browser</strong><p>MediaRecorder, language choice, transcript and form review.</p><span class="pill">Consent first</span></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box"><strong>Flask backend</strong><p>CSRF, validation, upload limits, rate limits, provider calls, and wage arithmetic.</p><span class="pill">API key server-side</span></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box"><strong>SQLite + Sarvam</strong><p>SQLite stores confirmed work records. Sarvam receives only submitted audio or reviewed text.</p><span class="pill">No audio archive</span></div>
+          </div>
+          <p class="callout" style="margin-top:22px">The balance lookup reads stored records. It does not ask an LLM to invent a financial answer.</p>
+        </div>
+        <div class="bottomline"><span>Single local instance; no worker-account boundary</span><span>05 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>06 · Transparent wage logic</span></div>
+        <div class="slide-body">
+          <p class="kicker">Show the arithmetic</p>
+          <h2>Keep earnings, payments, and credit visible.</h2>
+          <div class="equation"><span>Daily wage × days</span><b>=</b><span>Total earned</span></div>
+          <div class="equation"><span>Total earned − amount received</span><b>=</b><span>Pending balance</span></div>
+          <div class="grid-3">
+            <article class="card card-accent"><h3>Worked example</h3><p>₹700/day × 2 days = <strong>₹1,400 earned</strong></p><p>₹1,400 − ₹500 received = <strong>₹900 pending</strong></p></article>
+            <article class="card"><h3>Overtime stays separate</h3><p>Hours are recorded, but no unpriced overtime is added to wages.</p></article>
+            <article class="card"><h3>Advances remain visible</h3><p>Overpayment can produce a negative balance; it is not silently clamped to zero.</p></article>
+          </div>
+          <p class="small" style="margin-top:14px">The ₹900 example is user-confirmed test data, not evidence of a real-world wage dispute.</p>
+        </div>
+        <div class="bottomline"><span>Integer rupee inputs; exact decimal calculations</span><span>06 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>07 · Market and adoption</span></div>
+        <div class="slide-body">
+          <p class="kicker">Define the market before sizing it</p>
+          <h2>Start with a user group and validate the context.</h2>
+          <div class="grid-3">
+            <article class="card card-accent"><h3>Primary users</h3><p>Daily-wage workers and migrant workers who want a personal work/payment history.</p></article>
+            <article class="card"><h3>Potential learning channels</h3><p>Worker advocates, community organizations, language specialists, and labor researchers.</p><p class="small">These are prospective channels only; no partnership is claimed.</p></article>
+            <article class="card"><h3>Market sizing plan</h3><p>Choose an initial geography, establish eligible population from verified sources, then measure adoption in consent-based pilots.</p></article>
+          </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div class="metric"><strong>Do not assume</strong><span>Phone ownership, literacy, connectivity, willingness to record, or a single wage process.</span></div>
+            <div class="metric"><strong>Validate next</strong><span>Trust, language fit, shared-device risks, access to records, and safe retention.</span></div>
+          </div>
+        </div>
+        <div class="bottomline"><span>No TAM/SAM/SOM or adoption figures invented</span><span>07 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>08 · Dependencies and cost drivers</span></div>
+        <div class="slide-body">
+          <p class="kicker">Know what the prototype depends on</p>
+          <h2>Keep costs transparent; verify prices before any pilot.</h2>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Current technical dependencies</h3>
+              <ul>
+                <li>Python, Flask, SQLite, and browser MediaRecorder.</li>
+                <li>Sarvam API and SDK for transcription/extraction.</li>
+                <li>Docker Compose is optional; local use defaults to loopback.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Cost categories to verify</h3>
+              <ul>
+                <li>Provider usage for each transcription and extraction request.</li>
+                <li>Hosting, monitoring, backups, and support if a service is deployed.</li>
+                <li>Research, translation, and accessibility testing.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="callout" style="margin-top:20px">No provider price, hosting quote, revenue model, or project budget has been verified here. Check current contracts and pricing before forecasting cost.</p>
+          <p class="small" style="margin-top:12px">The app currently makes one provider request per submitted transcription and a separate request for structured extraction.</p>
+        </div>
+        <div class="bottomline"><span>No paid request was made for this release-preparation task</span><span>08 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>09 · Privacy and risk</span></div>
+        <div class="slide-body">
+          <p class="kicker">Protect worker control and set honest limits</p>
+          <h2>Local security measures help; they do not create user accounts.</h2>
+          <div class="grid-2">
+            <article class="card card-accent">
+              <h3>Implemented safeguards</h3>
+              <ul>
+                <li>Backend-only API key; CSRF checks on provider and write requests.</li>
+                <li>File/MIME and size checks, provider timeouts, safe error responses.</li>
+                <li>Parameterized SQLite statements, explicit save confirmation.</li>
+                <li>Per-IP provider limits; restrictive browser security headers.</li>
+              </ul>
+            </article>
+            <article class="card risk-card">
+              <h3>Release blockers</h3>
+              <ul>
+                <li>No authentication or per-worker data isolation.</li>
+                <li>SQLite is not encrypted at rest by the app.</li>
+                <li>Rate-limit state is in-memory and single-process.</li>
+                <li>Provider retention policy is outside app control.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="callout" style="margin-top:18px">Do not expose this build to a LAN, public network, or shared host. Resolve identity, isolation, retention, and shared rate-limit storage before deployment.</p>
+        </div>
+        <div class="bottomline"><span>Current posture: supervised local prototype only</span><span>09 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>10 · Impact and measurement</span></div>
+        <div class="slide-body">
+          <p class="kicker">Measure outcomes, not promises</p>
+          <h2>Test whether workers find the record useful and safe.</h2>
+          <div class="grid-3">
+            <article class="card"><h3>Comprehension</h3><p>Can a participant explain each wage value and the pending-balance calculation?</p></article>
+            <article class="card"><h3>Correction burden</h3><p>Which transcript and extraction fields need worker correction, and how often?</p></article>
+            <article class="card"><h3>Control and trust</h3><p>Do people understand consent, provider sharing, edit/delete, and privacy limits?</p></article>
+          </div>
+          <div class="metric-row" style="margin-top:18px">
+            <div class="metric"><strong>Proposed pilot measures</strong><span>Task completion, correction frequency, comprehension, opt-out reasons, and observed accessibility barriers.</span></div>
+            <div class="metric"><strong>Evidence status</strong><span>No field study, user outcome, impact estimate, or adoption result is available yet.</span></div>
+          </div>
+          <p class="small" style="margin-top:15px">Collect only necessary data, with informed consent and an agreed retention/deletion plan.</p>
+        </div>
+        <div class="bottomline"><span>Impact claims require prospective evidence</span><span>10 / 11</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="topline"><span class="brand"><img class="brand-mark" src="../naapani/static/img/naapani-logo.svg" alt="" aria-hidden="true"><span class="brand-name">NaaPani</span></span><span>11 · Responsible launch plan</span></div>
+        <div class="slide-body">
+          <p class="kicker">A prototype, not a public service</p>
+          <h2>Earn the right to launch through validation.</h2>
+          <div class="grid-4">
+            <article class="card"><span class="number">01</span><h3>Research</h3><p class="small">Consent-led discovery with workers and trusted reviewers.</p></article>
+            <article class="card"><span class="number">02</span><h3>Secure</h3><p class="small">Add authentication, per-worker isolation, retention, and backups.</p></article>
+            <article class="card"><span class="number">03</span><h3>Test</h3><p class="small">Validate speech, languages, accessibility, and recovery paths.</p></article>
+            <article class="card"><span class="number">04</span><h3>Decide</h3><p class="small">Review privacy, cost, support, and deployment risks before launch.</p></article>
+          </div>
+          <div class="cover-tag"><span class="pill">Ask: feedback on safety, language fit, and worker-led validation</span></div>
+          <p class="lead" style="margin-top:20px">No deployment, public launch, or worker-account support is claimed.</p>
+        </div>
+        <div class="bottomline"><span>Thank you · NaaPani — Your Work. Your Record.</span><span>11 / 11</span></div>
+      </section>
+    </main>
+  </body>
+</html>
